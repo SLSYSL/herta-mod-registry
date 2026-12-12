@@ -1,0 +1,16 @@
+title = "Reverse Camos"
+version = "1.0.0"
+date = 2026-10-04
+author = "ModeratorLZ"
+sha256 = "44cde7de2eea4a9db22d6e726d1e1a16e1d0313f33129ae2bda09fd4eadeb439"
+description = "跨代迷彩套用"
+note = """
+前置:
+- 游戏至少启动过一次，否则初始化文件会被冲掉
+
+使用方式:
+- 在武器迷彩页面中通过 REVERSE CAMO 按钮即可切换 MWII/MWIII 大师与僵尸大师迷彩集
+
+出处:
+- Lumen Discord 频道
+"""
