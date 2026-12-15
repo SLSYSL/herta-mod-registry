@@ -212,17 +212,27 @@ def main() -> None:
         "note": note,
         "versions": {},
     }
-    existing = next((m for m in data["mods"] if m.get("id") == mod_id), None)
+    same_id = [m for m in data["mods"] if m.get("id") == mod_id]
+    existing = next(
+        (m for m in same_id if m.get("org") == org and m.get("client") == client), None
+    )
     if existing is None:
+        if same_id:
+            print(f"⚠ 其他 org/client 下已存在 id={mod_id} 的条目（tag 命名空间不同，互不覆盖）:")
+            for m in same_id:
+                print(f"    {m.get('org')}/{m.get('client')}/{m.get('id')} — {m.get('title')}")
+            if not confirm("仍要作为新条目继续吗? "):
+                sys.exit("已取消。若是同一个 mod 发新版，请核对 org/client；若是不同 mod，请换一个 id。")
         entry["versions"][version] = sha256
         data["mods"].append(entry)
         action = "新增"
     else:
-        if existing.get("org") != org or existing.get("client") != client:
-            sys.exit(
-                f"✗ 已存在 id={mod_id} 但 org/client 不同的条目"
-                f"（{existing.get('org')}/{existing.get('client')}），请人工确认 index.json。"
-            )
+        print(f"已存在条目 {org}/{client}/{mod_id}:")
+        print(f"    title : {existing.get('title')}")
+        print(f"    author: {existing.get('author')}")
+        print(f"    已有版本: {', '.join(existing.get('versions') or {}) or '（无）'}")
+        if not confirm(f"这次发布的是同一个 mod 的 v{version} 吗? "):
+            sys.exit("已取消。若是不同的 mod，请换一个 id。")
         versions = dict(existing.get("versions") or {})
         if version in versions and versions[version] != sha256:
             if not confirm(f"⚠ 版本 {version} 已存在且 SHA-256 不同，要覆盖吗? "):
@@ -334,6 +344,9 @@ def main() -> None:
 if __name__ == "__main__":
     try:
         main()
+    except EOFError:  # 输入流提前结束（如 Ctrl+Z / 管道截断）
+        print("\n输入已结束，已取消。")
+        sys.exit(130)
     except KeyboardInterrupt:
         print("\n已取消。")
         sys.exit(130)
