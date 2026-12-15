@@ -7,12 +7,24 @@
       "client": "mwiii",
       "author": "ModeratorLZ",
       "title": "Reverse Camos",
-      "version": "1.0.0",
       "date": "2026-10-04",
       "description": "跨代迷彩套用",
       "note": "前置:\n- 游戏至少启动过一次，否则初始化文件会被冲掉\n\n使用方式:\n- 在武器迷彩页面中通过 REVERSE CAMO 按钮即可切换 MWII/MWIII 大师与僵尸大师迷彩集\n\n出处:\n- Lumen Discord 频道\n",
       "versions": {
         "1.0.0": "44cde7de2eea4a9db22d6e726d1e1a16e1d0313f33129ae2bda09fd4eadeb439"
+      }
+    },
+    {
+      "id": "aisera",
+      "org": "lumen",
+      "client": "mwiii",
+      "author": "绮梦莎",
+      "title": "艾瑟拉 · 借尸还魂",
+      "date": "2026-12-15",
+      "description": "击杀人机夺枪，瞬移接管战斗",
+      "note": "## 使用方式\n- 击杀人机后瞬移到它倒下的位置，直接接管它手里的武器继续战斗\n- 夺枪即满弹药（弹匣+备弹），落地即打，无拉栓/举枪前摇\n- 换枪瞬间 0.6 秒护盾，不会在换枪窗口被打死，连续击杀自动续盾\n- 只在自由混战（dm）生效，团队死斗等其他模式零触发\n\n## 说明\n- 仅限离线客户端使用；脚本层实现，无 DLL 注入\n- 运行日志写在 jupiter\\IO\\aisera_*.txt，反馈问题时带上这几个文件",
+      "versions": {
+        "1.1": "2b44954e68589932dc9c2c35bf4d5dc110ea8f6498e4795386c4cd70fb34ac0a"
       }
     }
   ]
