@@ -11,7 +11,7 @@
       "description": "跨代迷彩套用",
       "note": "## 前置\n游戏至少启动过一次，否则初始化文件会被冲掉\n\n## 使用方式\n在武器迷彩页面中通过 REVERSE CAMO 按钮即可切换 MWII/MWIII 大师与僵尸大师迷彩集\n\n## 出处\nLumen Discord 频道",
       "versions": {
-        "1.0.0": "44cde7de2eea4a9db22d6e726d1e1a16e1d0313f33129ae2bda09fd4eadeb439"
+        "1.0.0": "3c070892096ec0d7b2c97f3ce85aced0e83cf1f4ff4c5134a9da586ab83af80e"
       }
     },
     {
