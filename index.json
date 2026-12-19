@@ -26,6 +26,19 @@
       "versions": {
         "1.1": "2b44954e68589932dc9c2c35bf4d5dc110ea8f6498e4795386c4cd70fb34ac0a"
       }
+    },
+    {
+      "id": "show-hidden-stuff",
+      "org": "lumen",
+      "client": "mwiii",
+      "author": "ModeratorLZ",
+      "title": "Show hidden stuff",
+      "date": "2026-10-12",
+      "description": "显示游戏内隐藏的武器等内容",
+      "note": "## 说明\n- 原作者自述：本想用 GSC 实现完整功能未果，所以只发布了这个 Lua；目前仍有不少 glitch（缺陷），后续可能更新\n- 主要用于显示游戏中隐藏的内容（武器等条目）\n\n## 出处\n- Lumen Discord 频道",
+      "versions": {
+        "1.0.0": "db7b26853072613e54b02f2d169f8585ec7bcd775d5091d8c78c2fd1f8536dc1"
+      }
     }
   ]
 }
