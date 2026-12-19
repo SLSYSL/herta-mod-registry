@@ -39,6 +39,19 @@
       "versions": {
         "1.0.0": "db7b26853072613e54b02f2d169f8585ec7bcd775d5091d8c78c2fd1f8536dc1"
       }
+    },
+    {
+      "id": "noice-wz-bots",
+      "org": "lumen",
+      "client": "mwiii",
+      "author": "NOICEBOX_",
+      "title": "Noice's Better Warzone Bots",
+      "date": "2026-11-13",
+      "description": "战区私人对局智能 AI 队友",
+      "note": "## 功能\n- 智能队友：跟随小队长、救援倒地、分享装甲板、登车扫射、Tacmap 标记敌人和路线\n- 战斗个性：突进/绕后/保守/狙击手四种性格，滑铲、跳射、卸弹匣换位、覆盖式撤退\n- 经济系统：拾取现金、假存款、去买站购物买回队友（cash 模式默认全模式生效）\n- BR 节奏：圈越后猎杀越多；31.10.2 起主动搜刮地面武器与装备（两把枪上限、先捡高稀有度）\n- 指挥：用标记轮盘下达 集合/驻守/攻点/集火 指令，屏幕有确认提示\n\n## 说明\n- 推荐 15~20 个 bot，机器好可上 45+\n- 已知问题：AI 锁定与预瞄偏强（社区反馈，作者已知悉待调）\n- 与 MW3 Local Progression 兼容\n- 问题反馈带 jupiter\\IO\\ 日志\n\n## 常用命令 DVARS (游戏内控制台)\n`noice_wz_cash_mode=1`：仅 Plunder 经济\n`noice_wz_loot_weapons=0`：关闭拾取\n`noice_wz_gulag=0`：Gulag 使用原版 Bot\n`noice_wz_commands=0`：关闭指挥\n\n## 出处\n- LUMEN Discord",
+      "versions": {
+        "31.10.2": "e35b03469db6f32aea45bceb6f57c2e30a1b207765ea5683bc99c7f280729fbf"
+      }
     }
   ]
 }
