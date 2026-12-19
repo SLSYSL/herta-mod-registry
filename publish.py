@@ -10,6 +10,8 @@
 用法:
   python publish.py            # 正式发布
   python publish.py --dry-run  # 只预览，不写 index.json、不执行 git/gh
+  python publish.py --sync-release <org>/<client>/<id>
+                               # 把 index.json 里的 title/description/note 重新派生到该 Mod 的所有 Release
 """
 
 from __future__ import annotations
@@ -154,15 +156,68 @@ def git(*args: str, check: bool = True, capture: bool = False) -> subprocess.Com
 # ---------- 主流程 ----------
 
 
+def sync_release(mod_path: str, dry_run: bool = False) -> None:
+    """以 index.json 为唯一事实源，刷新该 Mod 全部 Release 的标题与正文。"""
+    parts = mod_path.split("/")
+    if len(parts) != 3:
+        sys.exit("用法: --sync-release <org>/<client>/<id>")
+    org, client, mod_id = parts
+    with open(INDEX, encoding="utf-8") as f:
+        data = json.load(f)
+    entry = next(
+        (m for m in data["mods"] if m.get("org") == org and m.get("client") == client and m.get("id") == mod_id),
+        None,
+    )
+    if entry is None:
+        sys.exit(f"✗ index.json 里没有 {org}/{client}/{mod_id}")
+    versions = list((entry.get("versions") or {}).keys())
+    if not versions:
+        sys.exit("该条目没有任何版本。")
+    notes = f"# {entry.get('description', '')}\n\n{entry.get('note', '')}".strip()
+    print("将写入的 Release 正文:")
+    print(notes)
+    print()
+    print("将同步的 Release:")
+    for v in versions:
+        print(f"    {org}/{client}/{mod_id}/v{v}")
+    if dry_run:
+        print("[dry-run] 未执行任何修改。")
+        return
+    if not confirm("确认同步? "):
+        sys.exit("已取消。")
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".md", delete=False) as tf:
+        tf.write(notes)
+        notes_file = tf.name
+    try:
+        for v in versions:
+            tag = f"{org}/{client}/{mod_id}/v{v}"
+            title = f"{entry.get('title', '')} v{v}"
+            result = subprocess.run(
+                ["gh", "release", "edit", tag, "--title", title, "--notes-file", notes_file],
+                cwd=REPO,
+            )
+            if result.returncode != 0:
+                print(f"⚠ {tag} 同步失败（Release 可能不存在），已跳过。")
+            else:
+                print(f"✓ 已同步 {tag}")
+    finally:
+        os.unlink(notes_file)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="发布 Mod 到 herta-mod-registry")
     parser.add_argument("--dry-run", action="store_true", help="只预览，不写 index.json、不执行 git/gh")
+    parser.add_argument("--sync-release", metavar="<org>/<client>/<id>", help="把 index.json 的 title/description/note 同步到该 Mod 的所有 Release")
     args = parser.parse_args()
 
     if shutil.which("gh") is None:
         sys.exit("✗ 未找到 gh 命令，请先安装 GitHub CLI 并执行 gh auth login。")
     if not (REPO / ".git").exists():
         sys.exit(f"✗ {REPO} 不是 git 仓库。")
+
+    if args.sync_release:
+        sync_release(args.sync_release, dry_run=args.dry_run)
+        return
 
     print("=" * 52)
     print(" herta-mod-registry 发布脚本")
