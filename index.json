@@ -52,6 +52,19 @@
       "versions": {
         "31.10.2": "e35b03469db6f32aea45bceb6f57c2e30a1b207765ea5683bc99c7f280729fbf"
       }
+    },
+    {
+      "id": "jero-wz-bots",
+      "org": "lumen",
+      "client": "mwiii",
+      "author": "JERO",
+      "title": "JERO Warzone Bots",
+      "date": "2026-10-29",
+      "description": "战区 AI 真人化强化",
+      "note": "## 功能\n- 真人化战斗：爆头线射击、快速反应、近中距离优先、补枪倒地玩家\n- 战术行为：绕后、拦截、抓破绽推进、掩护探头、撤退与掩护换弹、受击后重新交战\n- 猎人机制：全场 1~2 组协同猎杀，普通 bot 仍会响应附近交火\n- 认知系统：全图枪声感知、最后目击位置记忆、失联搜索、第三方势力插手 bot 互斗\n- 机动与导航：滑铲/跳射/卸弹匣、随机游走、分布落点、早期转圈、毒气逃离、卡死自救\n- 配装与生存：AR/LMG+SMG 配装与蓝图皮肤、护甲与补板节奏、买站购物、连杀补给\n\n## 说明\n- 难度偏高：对人 1.66 倍伤害、1.5 倍移速、2 倍感知；作者实测 40~60 个 Veteran bot\n- bot 自救针被刻意禁用\n- 已知问题：Fortunes Keep 地图存在未修复 bug\n- 作者已宣布无限期停更（2026-10-29），请勿私信催更\n\n## 常用命令 DVARS (游戏内控制台)\n`jero_wz_damage_to_player=1.66`：Bot 对玩家造成 1.66 伤害倍率\n`jero_wz_damage_to_bot=0.15`：Bot 互伤为正常的 15%\n`jero_wz_speed=1.5`：移动速度 1.5 倍率（范围为1~2）\n`jero_wz_hearing_radius=6000`：Bot 听见其他 Bot 枪声范围为 6000 (范围为0~12000)\n`jero_wz_purchases=1`：Bot 去购物站\n`jero_wz_streak_supply=1`：启用免费连杀补给\n`jero_wz_enabled=1`：启用该 Mod\n\n## 出处\n- Lumen Discord 频道",
+      "versions": {
+        "0.4": "780f201e282f890660ea4982deaf6e4997b95400693aa98640f5d6e769a2527d"
+      }
     }
   ]
 }
